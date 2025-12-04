@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GM Restaurante - Sistema Final</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gm-blue: #0033A0;
+            --gm-dark: #111;
+            --gm-gray-bg: #f4f6f9;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+        
+        body { background-color: var(--gm-gray-bg); color: var(--gm-dark); min-height: 100vh; padding-bottom: 80px; }
+
+        /* --- LOGIN --- */
+        #login-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 51, 160, 0.98); z-index: 9999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: opacity 0.3s;
+        }
+        .login-box { background: white; padding: 40px; border-radius: 16px; text-align: center; width: 90%; max-width: 400px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .btn-large {
+            width: 100%; padding: 14px; margin-top: 10px; border: none; border-radius: 8px;
+            font-size: 1rem; font-weight: 700; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn-primary { background: var(--gm-blue); color: white; }
+        .btn-secondary { background: #e2e8f0; color: var(--gm-blue); }
+        .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        /* --- LAYOUT --- */
+        #app-container { display: none; max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+        /* Admin Bar */
+        .admin-bar {
+            background: #1e293b; color: white; padding: 16px; border-radius: 12px; margin-bottom: 24px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;
+            box-shadow: var(--card-shadow); border-left: 5px solid var(--warning);
+        }
+        .admin-controls button {
+            padding: 8px 16px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; margin-left: 8px; font-size: 0.9rem;
+        }
+
+        /* Header */
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 20px; }
+        .brand { font-size: 1.8rem; font-weight: 900; color: var(--gm-blue); display: flex; align-items: center; gap: 10px; }
+        .brand span { font-weight: 300; color: #475569; }
+        
+        .header-actions { display: flex; align-items: center; gap: 15px; }
+
+        .nav-capsule { background: white; padding: 6px; border-radius: 50px; box-shadow: var(--card-shadow); display: flex; }
+        .nav-btn {
+            padding: 10px 25px; border-radius: 40px; border: none; background: transparent;
+            cursor: pointer; font-weight: 600; color: #64748b; transition: 0.2s;
+        }
+        .nav-btn.active { background: var(--gm-blue); color: white; box-shadow: 0 4px 6px -1px rgba(0, 51, 160, 0.3); }
+
+        /* Botão Sair (Novo) */
+        .btn-exit {
+            background: white; color: var(--danger); border: 2px solid #fee2e2; padding: 10px 20px;
+            border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.2s; display: flex; align-items: center; gap: 8px;
+            box-shadow: var(--card-shadow);
+        }
+        .btn-exit:hover { background: #fee2e2; }
+
+        /* Grid */
+        .main-grid { display: grid; grid-template-columns: 240px 1fr; gap: 30px; align-items: start; }
+        
+        /* Sidebar */
+        .sidebar { background: white; border-radius: 16px; padding: 15px; box-shadow: var(--card-shadow); position: sticky; top: 20px; }
+        .day-btn {
+            width: 100%; padding: 14px; text-align: left; border: none; background: transparent;
+            border-radius: 10px; cursor: pointer; color: #64748b; font-weight: 500; margin-bottom: 5px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .day-btn.active { background: var(--gm-blue); color: white; font-weight: 700; }
+        .day-btn:hover:not(.active) { background: #f1f5f9; color: var(--gm-blue); }
+
+        /* --- CONTENT CARDS --- */
+        .hero-card {
+            background: white; border-radius: 20px; overflow: hidden; margin-bottom: 25px;
+            box-shadow: var(--card-shadow); position: relative;
+        }
+        .hero-img { width: 100%; height: 320px; object-fit: cover; }
+        .hero-content { 
+            padding: 30px; position: absolute; bottom: 0; width: 100%; 
+            background: linear-gradient(to top, rgba(0,0,0,0.95), transparent); color: white; 
+        }
+        .hero-title { font-size: 2.4rem; font-weight: 800; line-height: 1.1; margin-bottom: 5px; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .hero-badge { background: var(--warning); color: black; padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; margin-bottom: 5px; display: inline-block; }
+
+        .hero-prices { display: flex; gap: 15px; margin-top: 10px; }
+        .price-chip { background: rgba(255,255,255,0.2); backdrop-filter: blur(5px); padding: 5px 12px; border-radius: 8px; font-weight: 600; border: 1px solid rgba(255,255,255,0.3); }
+
+        /* Sections Grid */
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .card { 
+            background: white; border-radius: 16px; padding: 20px; box-shadow: var(--card-shadow); 
+            border-top: 5px solid var(--gm-blue); display: flex; flex-direction: column;
+            transition: transform 0.2s; position: relative;
+        }
+        .card:hover { transform: translateY(-3px); }
+        
+        .card-header { 
+            font-size: 0.95rem; text-transform: uppercase; color: #64748b; font-weight: 800; margin-bottom: 15px; 
+            display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px;
+        }
+        
+        .items-list { flex-grow: 1; }
+        .item-row { 
+            padding: 8px 0; border-bottom: 1px dashed #e2e8f0; display: flex; justify-content: space-between; align-items: start; gap: 10px;
+        }
+        .item-row:last-child { border-bottom: none; }
+        .item-content { flex-grow: 1; }
+        .item-text { font-size: 1.05rem; font-weight: 500; color: #333; line-height: 1.4; }
+        .item-price { 
+            font-weight: 800; color: var(--gm-blue); background: #eff6ff; padding: 4px 8px; 
+            border-radius: 6px; font-size: 0.9rem; white-space: nowrap; 
+        }
+
+        /* ADMIN CONTROLS */
+        .edit-controls { display: none; gap: 8px; }
+        body.admin-mode .edit-controls { display: flex; }
+        body.admin-mode [contenteditable="true"] { 
+            border-bottom: 1px dashed #94a3b8; cursor: text; background: rgba(255, 251, 235, 0.5); padding: 0 2px;
+        }
+        body.admin-mode [contenteditable="true"]:focus { 
+            background: #fffbeb; outline: none; border-bottom: 2px solid var(--gm-blue); 
+        }
+        
+        .btn-icon { width: 26px; height: 26px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+        .btn-add { background: var(--success); color: white; }
+        .btn-del { background: transparent; color: #ef4444; opacity: 0.4; }
+        .btn-del:hover { opacity: 1; background: #fee2e2; }
+        .btn-del-section { position: absolute; top: 15px; right: 40px; color: #ef4444; cursor: pointer; display: none; }
+        body.admin-mode .btn-del-section { display: block; }
+
+        .img-edit-btn { 
+            position: absolute; top: 20px; right: 20px; background: white; color: var(--gm-dark);
+            border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; 
+            display: none; box-shadow: 0 4px 6px rgba(0,0,0,0.2); z-index: 10;
+        }
+        body.admin-mode .img-edit-btn { display: flex; align-items: center; justify-content: center; }
+
+        .add-section-area {
+            display: none; margin-top: 30px; text-align: center; border: 2px dashed #cbd5e1; padding: 20px; border-radius: 12px;
+        }
+        body.admin-mode .add-section-area { display: block; }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .main-grid { grid-template-columns: 1fr; }
+            .sidebar { display: flex; overflow-x: auto; padding: 10px; gap: 10px; position: static; margin-bottom: 20px; }
+            .day-btn { width: auto; white-space: nowrap; margin-bottom: 0; min-width: 140px; flex-direction: column; align-items: flex-start; }
+            .menu-grid { grid-template-columns: 1fr; }
+            header { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .header-actions { width: 100%; justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-overlay">
+        <div class="login-box">
+            <h1 style="color: var(--gm-blue); margin-bottom: 5px;">GM Restaurante</h1>
+            <p style="color: #64748b; margin-bottom: 30px;">Sistema de Gestão de Cardápio</p>
+            <button class="btn-large btn-secondary" onclick="login(false)">
+                <i class="fas fa-utensils"></i> Acesso Colaborador
+            </button>
+            <button class="btn-large btn-primary" onclick="login(true)">
+                <i class="fas fa-lock"></i> Acesso Cozinha (Admin)
+            </button>
+        </div>
+    </div>
+
+    <div id="app-container">
+        
+        <div id="admin-bar" class="admin-bar" style="display: none;">
+            <div style="font-weight: bold; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-user-shield" style="color: var(--warning);"></i> MODO DE EDIÇÃO
+            </div>
+            <div class="admin-controls">
+                <button style="background: #475569; color: white;" onclick="resetData()">
+                    <i class="fas fa-sync-alt"></i> Restaurar Original
+                </button>
+                <button style="background: var(--success); color: white;" onclick="saveData()">
+                    <i class="fas fa-save"></i> SALVAR ALTERAÇÕES
+                </button>
+            </div>
+        </div>
+
+        <header>
+            <div class="brand"><i class="fas fa-check-circle"></i> gm <span>cardápio</span></div>
+            
+            <div class="header-actions">
+                <div class="nav-capsule">
+                    <button class="nav-btn active" onclick="setCategory('restaurante')">Restaurante</button>
+                    <button class="nav-btn" onclick="setCategory('gourmet')">Gourmet</button>
+                </div>
+                <button class="btn-exit" onclick="logoutSystem()">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </div>
+        </header>
+
+        <div class="main-grid">
+            <nav class="sidebar" id="day-nav"></nav>
+            
+            <main>
+                <div id="content-area"></div>
+                
+                <div class="add-section-area">
+                    <h3 style="color: #64748b; margin-bottom: 10px;">Adicionar Novo Produto/Seção</h3>
+                    <button class="btn-large btn-secondary" style="width: auto; display: inline-flex;" onclick="addNewSection()">
+                        <i class="fas fa-plus-circle"></i> Criar Nova Categoria
+                    </button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+<script>
+    // --- DADOS REAIS AUDITADOS (IMAGENS DEZEMBRO) ---
+
+    const imgMap = {
+        strogonoff: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80",
+        carneAssada: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1200&q=80",
+        feijoada: "https://images.unsplash.com/photo-1552614293-6428800a3f5a?auto=format&fit=crop&w=1200&q=80",
+        picanha: "https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?auto=format&fit=crop&w=1200&q=80",
+        salmao: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=1200&q=80",
+        mignon: "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1200&q=80"
+    };
+
+    const defaultData = {
+        restaurante: [
+            {
+                day: "Segunda", date: "01/Dez",
+                hero: { title: "Strogonoff de Frango", img: imgMap.strogonoff, badge: "Prato do Dia" },
+                sections: [
+                    { title: "Sopa", icon: "mug-hot", items: [{t: "Lentilha"}] },
+                    { title: "Guarnição", icon: "bowl-rice", items: [{t: "Batata Palha"}] },
+                    { title: "Opção Alternativa", icon: "utensils", items: [{t: "Quibe"}] }, 
+                    { title: "Saladas", icon: "carrot", items: [{t: "Alface / Repolho"}, {t: "Macarrão Colorido"}, {t: "Pepino Japonês"}] },
+                    { title: "Sobremesa", icon: "cookie", items: [{t: "Gelatina: Framboesa"}, {t: "Fruta: Melão"}] },
+                    { title: "Bebidas", icon: "glass-water", items: [{t: "Sucos Sabores Variados"}] },
+                    { title: "Regime Principal", icon: "leaf", items: [{t: "Iscas de Frango / Couve-flor / Ovos"}] },
+                    { title: "Regime Sobremesa", icon: "apple-alt", items: [{t: "Gelatina Diet"}] } 
+                ]
+            },
+            {
+                day: "Terça", date: "02/Dez",
+                hero: { title: "Carne Assada", img: imgMap.carneAssada, badge: "Prato do Dia" },
+                sections: [
+                    { title: "Sopa", icon: "mug-hot", items: [{t: "Canja"}] },
+                    { title: "Guarnição", icon: "bowl-rice", items: [{t: "Batata Doce Rústica"}] },
+                    { title: "Opção Alternativa", icon: "utensils", items: [{t: "Linguiça Calabresa Acebolada"}] },
+                    { title: "Saladas", icon: "carrot", items: [{t: "Alface / Escarola"}, {t: "Ratatouille"}, {t: "Pepino"}] },
+                    { title: "Sobremesa", icon: "cookie", items: [{t: "Manjar Branco"}, {t: "Fruta: Melancia"}] },
+                    { title: "Bebidas", icon: "glass-water", items: [{t: "Sucos Sabores Variados"}] },
+                    { title: "Regime Principal", icon: "leaf", items: [{t: "Carne Assada ao Molho Roty"}] },
+                    { title: "Regime Sobremesa", icon: "apple-alt", items: [{t: "Gelatina Diet"}] }
+                ]
+            },
+            {
+                day: "Quarta", date: "03/Dez",
+                hero: { title: "Feijoada Completa", img: imgMap.feijoada, badge: "Especial" },
+                sections: [
+                    { title: "Sopa", icon: "mug-hot", items: [{t: "Legumes"}] },
+                    { title: "Guarnição", icon: "bowl-rice", items: [{t: "Farofa de Couve"}, {t: "Molho Apimentado"}] },
+                    { title: "Opção Alternativa", icon: "utensils", items: [{t: "Filezinho de Frango Grelhado"}] },
+                    { title: "Saladas", icon: "carrot", items: [{t: "Mix de Folhas"}, {t: "Beterraba Ralada"}] },
+                    { title: "Sobremesa", icon: "cookie", items: [{t: "Gelatina: Abacaxi"}, {t: "Fruta: Laranja"}] },
+                    { title: "Bebidas", icon: "glass-water", items: [{t: "Sucos Variados"}] },
+                    { title: "Regime Principal", icon: "leaf", items: [{t: "Feijoada Vegana / Couve / Ovos"}] },
+                    { title: "Regime Sobremesa", icon: "apple-alt", items: [{t: "Gelatina Diet"}] }
+                ]
+            },
+            {
+                day: "Quinta", date: "04/Dez",
+                hero: { title: "Bife de Panela", img: imgMap.carneAssada, badge: "Prato do Dia" },
+                sections: [
+                    { title: "Sopa", icon: "mug-hot", items: [{t: "Caldinho de Feijão"}] },
+                    { title: "Guarnição", icon: "bowl-rice", items: [{t: "Repolho com Cenoura"}] },
+                    { title: "Opção Alternativa", icon: "utensils", items: [{t: "Salsicha Acebolada"}] },
+                    { title: "Saladas", icon: "carrot", items: [{t: "Alface / Acelga"}, {t: "Milho / Brócolis"}] },
+                    { title: "Sobremesa", icon: "cookie", items: [{t: "Arroz Doce Caramelado"}, {t: "Fruta: Banana"}] },
+                    { title: "Bebidas", icon: "glass-water", items: [{t: "Sucos Variados"}] },
+                    { title: "Regime Principal", icon: "leaf", items: [{t: "Bife Grelhado / Repolho / Ovos"}] },
+                    { title: "Regime Sobremesa", icon: "apple-alt", items: [{t: "Gelatina Diet"}] }
+                ]
+            },
+            {
+                day: "Sexta", date: "05/Dez",
+                hero: { title: "Bisteca Suína", img: "https://images.unsplash.com/photo-1608755728617-aefab37d2edd?auto=format&fit=crop&w=1200&q=80", badge: "Prato do Dia" },
+                sections: [
+                    { title: "Sopa", icon: "mug-hot", items: [{t: "Abóbora e Gengibre"}] },
+                    { title: "Guarnição", icon: "bowl-rice", items: [{t: "Virado de Acelga"}] },
+                    { title: "Opção Alternativa", icon: "utensils", items: [{t: "Carne Moída com Legumes"}] },
+                    { title: "Saladas", icon: "carrot", items: [{t: "Alface / Repolho Roxo"}, {t: "Tomate / Cebola"}] },
+                    { title: "Sobremesa", icon: "cookie", items: [{t: "Gelatina: Uva"}, {t: "Fruta: Mamão"}] },
+                    { title: "Bebidas", icon: "glass-water", items: [{t: "Sucos Variados"}] },
+                    { title: "Regime Principal", icon: "leaf", items: [{t: "Filezinho de Frango / Abobrinha"}] },
+                    { title: "Regime Sobremesa", icon: "apple-alt", items: [{t: "Gelatina Diet"}] }
+                ]
+            }
+        ],
+        gourmet: [
+            {
+                day: "Segunda", date: "01/Dez",
+                hero: { title: "Picanha", img: imgMap.picanha, badge: "Grelhado Premium", priceFull: "39,00", priceHalf: "19,50" },
+                sections: [
+                    { title: "Sugestão do Chef", icon: "star", items: [{t: "Batata Suprema", p: "11,00"}] },
+                    { title: "Opção Diária", icon: "clock", items: [{t: "Batata Frita", p: "9,00"}] },
+                    { title: "Bebidas (Lata)", icon: "wine-bottle", items: [{t: "Coca-cola, Guaraná, Sprite", p: "5,00"}] },
+                    { title: "Refrigerante 2L", icon: "wine-bottle", items: [{t: "Refrigerante 2 Litros", p: "12,50"}] },
+                    { title: "Sucos", icon: "glass-water", items: [{t: "Suco Laranja/Uva 300ml", p: "5,00"}] },
+                    { title: "Doces & Sobremesa", icon: "cookie-bite", items: [{t: "Alfajor (Leite/Branco/Mel)", p: "3,50"}] } 
+                ]
+            },
+            {
+                day: "Terça", date: "02/Dez",
+                hero: { title: "Salmão (Molho Rosé)", img: imgMap.salmao, badge: "Grelhado Premium", priceFull: "39,00", priceHalf: "19,50" },
+                sections: [
+                    { title: "Sugestão do Chef", icon: "star", items: [{t: "Batata Recheada", p: "Consultar"}] },
+                    { title: "Opção Diária", icon: "clock", items: [{t: "Batata Frita", p: "9,00"}] },
+                    { title: "Bebidas (Lata)", icon: "wine-bottle", items: [{t: "Coca-cola, Guaraná, Sprite", p: "5,00"}] },
+                    { title: "Refrigerante 2L", icon: "wine-bottle", items: [{t: "Refrigerante 2 Litros", p: "12,50"}] },
+                    { title: "Sucos", icon: "glass-water", items: [{t: "Suco Laranja/Uva 300ml", p: "5,00"}] },
+                    { title: "Doces & Sobremesa", icon: "cookie-bite", items: [{t: "Alfajor (Leite/Branco/Mel)", p: "3,50"}] }
+                ]
+            },
+             {
+                day: "Quarta", date: "03/Dez",
+                hero: { title: "Filé Mignon", img: imgMap.mignon, badge: "Grelhado Premium", priceFull: "39,00", priceHalf: "19,50" },
+                sections: [
+                    { title: "Sugestão do Chef", icon: "star", items: [{t: "Omelete (Queijo/Presunto)", p: "14,00"}] },
+                    { title: "Opção Diária", icon: "clock", items: [{t: "Torresmo", p: "11,00"}] },
+                    { title: "Bebidas (Lata)", icon: "wine-bottle", items: [{t: "Coca-cola, Guaraná", p: "5,00"}] },
+                    { title: "Refrigerante 2L", icon: "wine-bottle", items: [{t: "Refrigerante 2 Litros", p: "12,50"}] },
+                    { title: "Sucos", icon: "glass-water", items: [{t: "Suco Laranja/Uva 300ml", p: "5,00"}] },
+                    { title: "Doces & Sobremesa", icon: "cookie-bite", items: [{t: "Alfajor", p: "3,50"}] }
+                ]
+            },
+             {
+                day: "Quinta", date: "04/Dez",
+                hero: { title: "Picanha", img: imgMap.picanha, badge: "Grelhado Premium", priceFull: "39,00", priceHalf: "19,50" },
+                sections: [
+                    { title: "Sugestão do Chef", icon: "star", items: [{t: "Hot Roll (Filadélfia)", p: "24,00"}] },
+                    { title: "Opção Diária", icon: "clock", items: [{t: "Batata Frita", p: "9,00"}] },
+                    { title: "Bebidas (Lata)", icon: "wine-bottle", items: [{t: "Coca-cola, Guaraná", p: "5,00"}] },
+                    { title: "Refrigerante 2L", icon: "wine-bottle", items: [{t: "Refrigerante 2 Litros", p: "12,50"}] },
+                    { title: "Sucos", icon: "glass-water", items: [{t: "Suco Laranja/Uva 300ml", p: "5,00"}] },
+                    { title: "Doces & Sobremesa", icon: "cookie-bite", items: [{t: "Alfajor", p: "3,50"}] }
+                ]
+            },
+             {
+                day: "Sexta", date: "05/Dez",
+                hero: { title: "Salmão Maracujá", img: imgMap.salmao, badge: "Grelhado Premium", priceFull: "39,00", priceHalf: "19,50" },
+                sections: [
+                    { title: "Sugestão do Chef", icon: "star", items: [{t: "Perfect Burger", p: "14,00"}] },
+                    { title: "Opção Diária", icon: "clock", items: [{t: "Batata Frita", p: "9,00"}] },
+                    { title: "Bebidas (Lata)", icon: "wine-bottle", items: [{t: "Coca-cola, Guaraná", p: "5,00"}] },
+                    { title: "Refrigerante 2L", icon: "wine-bottle", items: [{t: "Refrigerante 2 Litros", p: "12,50"}] },
+                    { title: "Sucos", icon: "glass-water", items: [{t: "Suco Laranja/Uva 300ml", p: "5,00"}] },
+                    { title: "Doces & Sobremesa", icon: "cookie-bite", items: [{t: "Alfajor", p: "3,50"}] }
+                ]
+            }
+        ]
+    };
+
+    // --- ESTADO ---
+    let appState = {
+        data: null,
+        category: 'restaurante',
+        dayIndex: 0,
+        isAdmin: false
+    };
+
+    // --- CORE ---
+    function init() {
+        const stored = localStorage.getItem('gm_full_system_v3');
+        if (stored) {
+            appState.data = JSON.parse(stored);
+        } else {
+            appState.data = JSON.parse(JSON.stringify(defaultData));
+        }
+        renderNav();
+        renderContent();
+    }
+
+    // --- RENDERIZADORES ---
+    function renderNav() {
+        const container = document.getElementById('day-nav');
+        container.innerHTML = '';
+        const currentData = appState.data[appState.category];
+
+        currentData.forEach((dayData, idx) => {
+            const btn = document.createElement('button');
+            btn.className = `day-btn ${idx === appState.dayIndex ? 'active' : ''}`;
+            btn.innerHTML = `<span>${dayData.day}</span> <small>${dayData.date}</small>`;
+            btn.onclick = () => { appState.dayIndex = idx; renderNav(); renderContent(); };
+            container.appendChild(btn);
+        });
+    }
+
+    function renderContent() {
+        const container = document.getElementById('content-area');
+        const dayData = appState.data[appState.category][appState.dayIndex];
+        container.innerHTML = '';
+
+        // 1. HERO SECTION
+        let heroHtml = '';
+        const isGourmet = appState.category === 'gourmet';
+        
+        const priceHtml = isGourmet ? `
+            <div class="hero-prices">
+                <div class="price-chip">Int: R$ <span contenteditable="${appState.isAdmin}" onblur="updateHeroPrice('full', this)">${dayData.hero.priceFull}</span></div>
+                <div class="price-chip">Meia: R$ <span contenteditable="${appState.isAdmin}" onblur="updateHeroPrice('half', this)">${dayData.hero.priceHalf}</span></div>
+            </div>
+        ` : '';
+
+        heroHtml = `
+            <div class="hero-card">
+                <img src="${dayData.hero.img}" class="hero-img">
+                <button class="img-edit-btn" onclick="editImage()"><i class="fas fa-camera"></i></button>
+                <div class="hero-content">
+                    <span class="hero-badge">${dayData.hero.badge}</span>
+                    <div class="hero-title" contenteditable="${appState.isAdmin}" onblur="updateHeroTitle(this)">${dayData.hero.title}</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9;"><i class="far fa-calendar-alt"></i> ${dayData.day}, ${dayData.date}</div>
+                    ${priceHtml}
+                </div>
+            </div>
+        `;
+        container.innerHTML += heroHtml;
+
+        // 2. SEÇÕES GRID
+        const grid = document.createElement('div');
+        grid.className = 'menu-grid';
+
+        dayData.sections.forEach((section, secIdx) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            
+            const delSectionBtn = appState.isAdmin ? `<i class="fas fa-trash-alt btn-del-section" title="Remover Seção" onclick="deleteSection(${secIdx})"></i>` : '';
+
+            const header = `
+                <div class="card-header">
+                    <span><i class="fas fa-${section.icon}"></i> <span contenteditable="${appState.isAdmin}" onblur="updateSectionTitle(${secIdx}, this)">${section.title}</span></span>
+                    ${delSectionBtn}
+                    <div class="edit-controls">
+                        <button class="btn-icon btn-add" onclick="addItem(${secIdx})" title="Adicionar Item"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>`;
+            
+            let itemsHtml = '<div class="items-list">';
+            section.items.forEach((item, itemIdx) => {
+                const priceDisplay = item.p ? `<span class="item-price">R$ <span contenteditable="${appState.isAdmin}" onblur="updateItemPrice(${secIdx}, ${itemIdx}, this)">${item.p}</span></span>` : '';
+                
+                itemsHtml += `
+                    <div class="item-row">
+                        <div class="item-content">
+                            <div class="item-text" contenteditable="${appState.isAdmin}" onblur="updateItemText(${secIdx}, ${itemIdx}, this)">${item.t}</div>
+                        </div>
+                        ${priceDisplay}
+                        ${appState.isAdmin ? `<button class="btn-icon btn-del" onclick="deleteItem(${secIdx}, ${itemIdx})"><i class="fas fa-times"></i></button>` : ''}
+                    </div>
+                `;
+            });
+            itemsHtml += '</div>';
+
+            card.innerHTML = header + itemsHtml;
+            grid.appendChild(card);
+        });
+
+        container.appendChild(grid);
+    }
+
+    // --- FUNÇÕES CRUD ---
+
+    function addNewSection() {
+        const title = prompt("Nome da Nova Categoria (Ex: Sorvetes):");
+        if(title) {
+            const icon = prompt("Nome do ícone (Ex: ice-cream, hamburger, star):", "star");
+            const currentDay = appState.data[appState.category][appState.dayIndex];
+            currentDay.sections.push({
+                title: title,
+                icon: icon || "circle",
+                items: [{t: "Novo Item", p: appState.category === 'gourmet' ? "0,00" : null}]
+            });
+            renderContent();
+        }
+    }
+
+    function deleteSection(secIdx) {
+        if(confirm("Remover esta categoria inteira?")) {
+            const currentDay = appState.data[appState.category][appState.dayIndex];
+            currentDay.sections.splice(secIdx, 1);
+            renderContent();
+        }
+    }
+
+    function addItem(secIdx) {
+        const currentDay = appState.data[appState.category][appState.dayIndex];
+        const newItem = appState.category === 'gourmet' ? {t: "Novo Item", p: "0,00"} : {t: "Novo Item"};
+        currentDay.sections[secIdx].items.push(newItem);
+        renderContent();
+    }
+
+    function deleteItem(secIdx, itemIdx) {
+        const currentDay = appState.data[appState.category][appState.dayIndex];
+        currentDay.sections[secIdx].items.splice(itemIdx, 1);
+        renderContent();
+    }
+
+    // Updates em tempo real (onblur)
+    function updateHeroTitle(el) { appState.data[appState.category][appState.dayIndex].hero.title = el.innerText; }
+    function updateHeroPrice(type, el) { 
+        if(type === 'full') appState.data[appState.category][appState.dayIndex].hero.priceFull = el.innerText;
+        else appState.data[appState.category][appState.dayIndex].hero.priceHalf = el.innerText;
+    }
+    function updateSectionTitle(secIdx, el) { appState.data[appState.category][appState.dayIndex].sections[secIdx].title = el.innerText; }
+    function updateItemText(secIdx, itemIdx, el) { appState.data[appState.category][appState.dayIndex].sections[secIdx].items[itemIdx].t = el.innerText; }
+    function updateItemPrice(secIdx, itemIdx, el) { appState.data[appState.category][appState.dayIndex].sections[secIdx].items[itemIdx].p = el.innerText; }
+
+    function editImage() {
+        const url = prompt("Cole o link da nova imagem:", appState.data[appState.category][appState.dayIndex].hero.img);
+        if(url) {
+            appState.data[appState.category][appState.dayIndex].hero.img = url;
+            renderContent();
+        }
+    }
+
+    // --- SISTEMA ---
+    function setCategory(cat) {
+        appState.category = cat;
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        event.target.classList.add('active');
+        renderNav();
+        renderContent();
+    }
+
+    function login(admin) {
+        if(admin) {
+            const pwd = prompt("Senha Admin:");
+            if(pwd !== "gm2025") return alert("Senha incorreta");
+        }
+        appState.isAdmin = admin;
+        document.getElementById('login-overlay').style.display = 'none';
+        document.getElementById('app-container').style.display = 'block';
+        if(admin) document.body.classList.add('admin-mode');
+        renderContent();
+    }
+    
+    // Função global de Sair (Logout)
+    function logoutSystem() {
+        appState.isAdmin = false;
+        document.body.classList.remove('admin-mode');
+        document.getElementById('app-container').style.display = 'none';
+        document.getElementById('login-overlay').style.display = 'flex';
+        // Opcional: Recarregar para limpar estado completamente
+        // location.reload();
+    }
+
+    function saveData() {
+        localStorage.setItem('gm_full_system_v3', JSON.stringify(appState.data));
+        alert("Cardápio salvo com sucesso!");
+    }
+
+    function resetData() {
+        if(confirm("Isso apagará todas as edições e restaurará o cardápio original de Dezembro. Confirmar?")) {
+            localStorage.removeItem('gm_full_system_v3');
+            location.reload();
+        }
+    }
+
+    init();
+</script>
+</body>
+</html>
