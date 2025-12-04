@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>GM Restaurante - Menu Oficial</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
@@ -11,173 +11,160 @@
         :root {
             --gm-blue: #0033A0;
             --gm-dark: #111827;
-            --gm-gray: #6b7280;
-            --bg-overlay: rgba(248, 250, 252, 0.92); /* Fundo branco quase sólido */
+            --bg-color: #f8fafc;
             --white: #ffffff;
             --success: #10b981;
             --danger: #ef4444;
             --warning: #f59e0b;
             --radius: 12px;
-            --shadow-soft: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
-            --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-soft: 0 4px 6px -1px rgba(0,0,0,0.05);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; -webkit-tap-highlight-color: transparent; }
         
         body { 
-            /* IMAGEM DE FUNDO TEMA RESTAURANTE LEVE */
-            background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)), 
-                              url('https://images.unsplash.com/photo-1550966871-3ed3c47e2ce2?q=80&w=2070&auto=format&fit=crop');
-            background-attachment: fixed;
-            background-size: cover;
-            background-position: center;
+            background-color: var(--bg-color); 
             color: var(--gm-dark); 
-            padding-bottom: 100px; 
-            min-height: 100vh; 
+            padding-bottom: 120px; 
+            min-height: 100vh;
         }
         
         .hidden { display: none !important; }
 
-        /* HEADER MODERNO */
+        /* HEADER */
         header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 15px 5%; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center;
-            box-shadow: var(--shadow-soft); 
-            position: sticky; 
-            top: 0; 
-            z-index: 100;
-            border-bottom: 1px solid rgba(0,0,0,0.05);
+            background: var(--white); padding: 15px 5%; 
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: var(--shadow-soft); position: sticky; top: 0; z-index: 1000; /* Z-Index alto para ficar acima de tudo */
         }
-        .logo-box { display: flex; align-items: center; gap: 15px; }
+        .logo-box { display: flex; align-items: center; gap: 12px; }
         .gm-logo { 
-            background: var(--gm-blue); color: var(--white); font-weight: 900; font-size: 1.8rem; 
-            padding: 6px 14px; border-radius: 6px; letter-spacing: -1.5px; border-bottom: 3px solid #002266;
+            background: var(--gm-blue); color: var(--white); font-weight: 900; font-size: 1.5rem; 
+            padding: 5px 12px; border-radius: 6px; letter-spacing: -1px; border-bottom: 3px solid #002266;
         }
-        .app-info h1 { font-size: 1.1rem; font-weight: 900; color: var(--gm-blue); margin: 0; text-transform: uppercase; letter-spacing: 0.5px; }
-        .app-info p { font-size: 0.8rem; color: var(--gm-gray); margin: 0; font-weight: 500; }
+        .app-info h1 { font-size: 1rem; font-weight: 900; color: var(--gm-blue); margin: 0; text-transform: uppercase; }
+        .app-info p { font-size: 0.75rem; color: #64748b; margin: 0; }
 
         .header-controls { display: flex; gap: 15px; align-items: center; }
-        
-        /* DATA DISPLAY (Usuário) */
+
+        /* DATA & MODOS */
         .user-date-display {
             font-weight: 600; color: var(--gm-dark); font-size: 0.9rem; 
-            background: #f3f4f6; padding: 8px 16px; border-radius: 50px; 
-            display: flex; align-items: center; gap: 8px; border: 1px solid #e5e7eb;
+            background: #f1f5f9; padding: 8px 15px; border-radius: 50px; 
+            display: flex; align-items: center; gap: 8px; border: 1px solid #e2e8f0;
+            white-space: nowrap;
         }
-        .user-date-display i { color: var(--gm-blue); }
-
-        /* DATA PICKER (Admin) */
+        
         .admin-date-picker { 
             background: #fffbeb; padding: 5px 12px; border-radius: 50px; border: 1px solid var(--warning); 
             display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: #b45309;
         }
-        .admin-date-picker input { border: none; font-weight: bold; color: #b45309; outline: none; background: transparent; font-family: inherit; cursor: pointer; }
+        .admin-date-picker input { border: none; font-weight: bold; color: #b45309; outline: none; background: transparent; }
 
-        /* NAVIGATION TABS */
-        .nav-pills { background: #e5e7eb; padding: 4px; border-radius: 50px; display: flex; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05); }
+        .nav-pills { background: #e5e7eb; padding: 4px; border-radius: 50px; display: flex; }
         .nav-btn {
-            padding: 8px 24px; border-radius: 40px; border: none; background: transparent; cursor: pointer;
-            font-weight: 600; color: #6b7280; transition: 0.3s ease; font-size: 0.9rem;
+            padding: 8px 20px; border-radius: 40px; border: none; background: transparent; cursor: pointer;
+            font-weight: 600; color: #6b7280; transition: 0.2s; font-size: 0.85rem;
         }
-        .nav-btn.active { background: var(--gm-blue); color: white; box-shadow: 0 4px 6px rgba(0,51,160,0.2); }
+        .nav-btn.active { background: var(--gm-blue); color: white; box-shadow: 0 2px 4px rgba(0,51,160,0.2); }
 
         .btn-logout {
-            width: 38px; height: 38px; border-radius: 50%; border: 2px solid #fee2e2; background: white;
-            color: var(--danger); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s;
+            width: 36px; height: 36px; border-radius: 50%; border: 1px solid #fee2e2; background: white;
+            color: var(--danger); cursor: pointer; display: flex; align-items: center; justify-content: center;
         }
-        .btn-logout:hover { background: #fee2e2; transform: rotate(90deg); }
 
         /* ADMIN BAR */
         #admin-bar {
-            background: #1f2937; color: white; padding: 12px 5%; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem;
-            box-shadow: inset 0 -5px 10px rgba(0,0,0,0.3);
+            background: #1f2937; color: white; padding: 12px 5%; 
+            display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem;
         }
-        .admin-btn { padding: 6px 16px; border-radius: 6px; border: none; cursor: pointer; font-weight: bold; margin-left: 10px; transition: 0.2s; }
-        .admin-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+        .admin-actions button { padding: 6px 12px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; margin-left: 8px; }
         .btn-save { background: var(--success); color: white; }
         .btn-reset { background: #9ca3af; color: #1f2937; }
 
-        /* LAYOUT GRID */
-        .container { max-width: 1280px; margin: 30px auto; display: grid; grid-template-columns: 250px 1fr; gap: 35px; padding: 0 25px; }
+        /* LAYOUT GRID (PC) */
+        .container { 
+            max-width: 1280px; 
+            margin: 25px auto; 
+            display: grid; 
+            grid-template-columns: 240px 1fr; /* Sidebar fixa na esq, conteudo na dir */
+            gap: 30px; 
+            padding: 0 20px; 
+        }
         
-        /* SIDEBAR */
-        .sidebar { background: white; border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-soft); height: fit-content; position: sticky; top: 110px; border: 1px solid #f3f4f6; }
-        .sidebar-title { font-size: 0.75rem; text-transform: uppercase; color: #9ca3af; font-weight: 800; letter-spacing: 1px; margin-bottom: 15px; }
+        /* SIDEBAR (DIAS) - PC */
+        .sidebar { 
+            background: white; border-radius: var(--radius); padding: 15px; 
+            box-shadow: var(--shadow-soft); height: fit-content; position: sticky; top: 100px; 
+        }
+        
         .day-btn {
-            width: 100%; padding: 14px 18px; text-align: left; border: none; background: transparent;
-            border-radius: 10px; cursor: pointer; color: #4b5563; font-weight: 500; margin-bottom: 8px;
-            display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease;
+            width: 100%; padding: 14px; text-align: left; border: none; background: transparent;
+            border-radius: 8px; cursor: pointer; color: #4b5563; font-weight: 500; margin-bottom: 5px;
+            display: flex; justify-content: space-between; align-items: center; transition: 0.2s;
             border-left: 4px solid transparent;
         }
-        .day-btn:hover { background: #f9fafb; color: var(--gm-blue); padding-left: 22px; }
-        .day-btn.active { background: #eff6ff; color: var(--gm-blue); font-weight: 700; border-left-color: var(--gm-blue); box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
-        .day-btn span { font-size: 1.05rem; }
-        .day-btn small { font-size: 0.85rem; opacity: 0.7; font-weight: 400; }
+        .day-btn:hover { background: #f9fafb; color: var(--gm-blue); padding-left: 18px; }
+        .day-btn.active { background: #eff6ff; color: var(--gm-blue); font-weight: 700; border-left-color: var(--gm-blue); }
+        .day-btn span { font-size: 1rem; }
+        .day-btn small { font-size: 0.8rem; opacity: 0.7; }
 
-        /* HERO CARD (PRATO PRINCIPAL) */
+        /* HERO CARD */
         .hero-card {
-            background: white; border-radius: 20px; overflow: hidden; margin-bottom: 30px;
-            box-shadow: var(--shadow-soft); position: relative; height: 360px;
-            transition: transform 0.3s ease;
+            background: white; border-radius: 16px; overflow: hidden; margin-bottom: 25px;
+            box-shadow: var(--shadow-soft); position: relative; height: 320px;
         }
-        .hero-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
         .hero-img { width: 100%; height: 100%; object-fit: cover; }
         .hero-content {
-            position: absolute; bottom: 0; left: 0; width: 100%; padding: 40px;
-            background: linear-gradient(to top, rgba(0,51,160,0.95) 0%, rgba(0,0,0,0.6) 50%, transparent 100%); color: white;
+            position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); color: white;
         }
-        .hero-tag { background: rgba(255,255,255,0.2); backdrop-filter: blur(4px); padding: 5px 12px; border-radius: 30px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; display: inline-block; border: 1px solid rgba(255,255,255,0.3); }
-        .hero-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 5px; text-shadow: 0 2px 10px rgba(0,0,0,0.3); line-height: 1.1; }
+        .hero-tag { background: rgba(255,255,255,0.2); backdrop-filter: blur(4px); padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.3); margin-bottom: 5px; display: inline-block; }
+        .hero-title { font-size: 2rem; font-weight: 800; margin-bottom: 5px; text-shadow: 0 2px 5px rgba(0,0,0,0.5); line-height: 1.1; }
         
-        .hero-prices { display: flex; gap: 10px; margin-top: 12px; align-items: center; }
-        .price-chip { background: var(--white); color: var(--gm-blue); padding: 6px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 800; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+        .hero-prices { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+        .price-chip { background: var(--white); color: var(--gm-blue); padding: 5px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 800; }
 
-        /* MENU GRID */
-        .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px; }
+        /* GRID CARDS */
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
         .card { 
-            background: white; border-radius: var(--radius); padding: 25px; box-shadow: var(--shadow-soft); 
-            border-top: 5px solid var(--gm-blue); display: flex; flex-direction: column; position: relative;
-            transition: all 0.3s ease; border: 1px solid #f3f4f6;
+            background: white; border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-soft); 
+            border-top: 4px solid var(--gm-blue); display: flex; flex-direction: column; position: relative;
         }
-        .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
-        
         .card-header { 
-            display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; 
-            border-bottom: 1px solid #f3f4f6; padding-bottom: 12px;
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; 
+            border-bottom: 1px solid #f3f4f6; padding-bottom: 10px;
         }
-        .card-title { font-size: 0.9rem; text-transform: uppercase; color: var(--gm-gray); font-weight: 800; letter-spacing: 1px; }
+        .card-title { font-size: 0.85rem; text-transform: uppercase; color: #6b7280; font-weight: 800; letter-spacing: 0.5px; }
 
-        /* ITEMS LIST */
-        .item-row { padding: 12px 0; border-bottom: 1px dashed #e5e7eb; position: relative; padding-right: 40px; /* Safe space for trash btn */ }
+        /* ITEMS (Correção do X) */
+        .item-row { 
+            padding: 12px 0; border-bottom: 1px dashed #e5e7eb; position: relative; 
+            padding-right: 40px; /* GARANTE ESPAÇO PARA O X */
+        }
         .item-row:last-child { border-bottom: none; }
         
-        .item-flex { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; }
+        .item-flex { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
         .item-info { flex: 1; }
-        .item-name { font-weight: 700; color: #1f2937; font-size: 1.05rem; margin-bottom: 4px; display: block; line-height: 1.3; }
-        .item-desc { font-size: 0.85rem; color: #6b7280; line-height: 1.4; margin-bottom: 6px; display: block; font-style: italic; }
+        .item-name { font-weight: 700; color: #1f2937; font-size: 0.95rem; margin-bottom: 2px; line-height: 1.3; display: block; }
+        .item-desc { font-size: 0.8rem; color: #6b7280; line-height: 1.3; margin-bottom: 4px; display: block; }
         
-        .price-box { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-        .price-badge { background: #d1fae5; color: #065f46; font-weight: 700; padding: 4px 8px; border-radius: 6px; font-size: 0.9rem; }
-        .price-half { font-size: 0.75rem; color: #6b7280; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; border: 1px solid #e5e7eb; white-space: nowrap; }
+        .price-box { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; min-width: 75px; }
+        .price-badge { background: #d1fae5; color: #065f46; font-weight: 700; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; white-space: nowrap; }
+        .price-half { font-size: 0.7rem; color: #6b7280; background: #f3f4f6; padding: 1px 5px; border-radius: 4px; border: 1px solid #e5e7eb; white-space: nowrap; }
 
         .btn-order { 
-            width: 32px; height: 32px; border-radius: 50%; background: white; border: 2px solid var(--success); 
+            width: 28px; height: 28px; border-radius: 50%; background: white; border: 1px solid var(--success); 
             color: var(--success); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; margin-left: 5px;
-            transition: 0.2s;
         }
-        .btn-order:hover { background: var(--success); color: white; transform: scale(1.1); }
 
-        /* ICONS ALERGENOS */
-        .allergens-box { display: flex; gap: 6px; margin-top: 6px; }
+        /* ICONS */
+        .allergens-box { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; }
         .allergen-icon { 
-            width: 24px; height: 24px; border-radius: 50%; background: #f3f4f6; color: #d1d5db; 
-            display: flex; align-items: center; justify-content: center; font-size: 12px; cursor: help; transition: 0.3s;
+            width: 20px; height: 20px; border-radius: 50%; background: #f3f4f6; color: #d1d5db; 
+            display: flex; align-items: center; justify-content: center; font-size: 10px; cursor: help;
         }
-        .allergen-icon.active { color: white; transform: scale(1.1); box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .allergen-icon.active { color: white; }
         .allergen-icon.milk.active { background: #3b82f6; }
         .allergen-icon.gluten.active { background: #f59e0b; }
         .allergen-icon.egg.active { background: #eab308; color: black; }
@@ -185,49 +172,91 @@
 
         /* ADMIN CONTROLS */
         .btn-trash { 
-            position: absolute; top: 12px; right: 0; background: white; border: 1px solid #fee2e2; 
-            color: #ef4444; cursor: pointer; width: 28px; height: 28px; border-radius: 50%; display: none; 
-            align-items: center; justify-content: center; transition: 0.2s; z-index: 10;
+            position: absolute; right: 0; top: 15px; 
+            background: white; border: 1px solid #fee2e2; color: #ef4444; 
+            cursor: pointer; width: 30px; height: 30px; border-radius: 50%; 
+            display: none; align-items: center; justify-content: center; z-index: 5;
         }
-        .btn-trash:hover { background: #ef4444; color: white; }
         body.admin-mode .btn-trash { display: flex; }
-        
-        .btn-add-mini { width: 28px; height: 28px; border-radius: 6px; background: #e5e7eb; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #374151; transition: 0.2s; }
-        .btn-add-mini:hover { background: var(--gm-blue); color: white; }
-
-        /* MODALS */
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 300; display: none; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
-        .modal-content { background: white; padding: 40px; border-radius: 20px; width: 90%; max-width: 500px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); animation: fadeUp 0.4s ease; border-top: 6px solid var(--gm-blue); }
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        
-        .lib-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; max-height: 200px; overflow-y: auto; padding: 5px; }
-        .lib-item { padding: 6px 14px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 20px; font-size: 0.9rem; cursor: pointer; transition: 0.2s; font-weight: 500; }
-        .lib-item:hover { border-color: var(--gm-blue); color: var(--gm-blue); background: #eff6ff; }
-
-        .input-field { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; transition: 0.2s; margin-bottom: 10px; }
-        .input-field:focus { border-color: var(--gm-blue); outline: none; box-shadow: 0 0 0 3px rgba(0,51,160,0.1); }
+        .btn-add-mini { width: 26px; height: 26px; border-radius: 4px; background: #e5e7eb; border: none; cursor: pointer; color: #374151; }
 
         /* CART FLOAT */
         .cart-float {
-            position: fixed; bottom: 40px; right: 40px; background: var(--gm-blue); color: white;
-            padding: 16px 30px; border-radius: 50px; font-weight: bold; cursor: pointer; font-size: 1.1rem;
-            box-shadow: 0 20px 25px -5px rgba(0,51,160,0.4); display: flex; align-items: center; gap: 12px; z-index: 200;
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: fixed; bottom: 30px; right: 30px; background: var(--gm-blue); color: white;
+            padding: 14px 25px; border-radius: 50px; font-weight: bold; cursor: pointer; font-size: 1rem;
+            box-shadow: 0 10px 25px -5px rgba(0,51,160,0.4); display: flex; align-items: center; gap: 10px; z-index: 200;
+            transition: 0.3s;
         }
-        .cart-float:hover { transform: translateY(-5px) scale(1.05); }
-        .cart-count { background: var(--warning); color: #451a03; padding: 2px 10px; border-radius: 12px; font-size: 0.9rem; }
+        .cart-float:hover { transform: scale(1.05); }
+        .cart-count { background: var(--warning); color: #451a03; padding: 2px 8px; border-radius: 12px; font-size: 0.9rem; font-weight: 800; }
 
-        [contenteditable="true"] { border-bottom: 1px dashed #9ca3af; transition: 0.2s; }
-        [contenteditable="true"]:focus { background: #fef3c7; border-bottom: 2px solid var(--warning); outline: none; padding: 0 4px; border-radius: 2px; }
+        /* MODALS */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 300; display: none; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
+        .modal-content { background: white; padding: 30px; border-radius: 16px; width: 90%; max-width: 450px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto; }
+        
+        .lib-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; max-height: 200px; overflow-y: auto; }
+        .lib-item { padding: 6px 12px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 20px; font-size: 0.85rem; cursor: pointer; }
+        .lib-item:hover { border-color: var(--gm-blue); color: var(--gm-blue); background: #eff6ff; }
 
+        .input-field { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; margin-bottom: 10px; }
+
+        [contenteditable="true"]:focus { background: #fef3c7; border-bottom: 2px solid var(--warning); outline: none; padding: 0 2px; }
+
+        /* --- RESPONSIVIDADE MOBILE (CORRIGIDA) --- */
         @media (max-width: 900px) {
-            .container { grid-template-columns: 1fr; margin: 15px auto; padding: 0 15px; }
-            .sidebar { display: flex; overflow-x: auto; position: static; margin-bottom: 25px; padding: 15px; gap: 10px; }
-            .day-btn { min-width: 150px; margin-bottom: 0; flex-direction: column; align-items: flex-start; gap: 5px; }
-            header { flex-direction: column; gap: 15px; align-items: flex-start; }
+            .container { grid-template-columns: 1fr; margin: 10px auto; padding: 0 15px; }
+            
+            /* Sidebar vira Barra Horizontal NORMAL (Não desce junto) */
+            .sidebar { 
+                display: flex !important;
+                flex-direction: row !important;
+                overflow-x: auto !important;
+                white-space: nowrap; 
+                
+                /* MUDANÇA AQUI: De 'sticky' para 'relative' */
+                position: relative; 
+                top: 0; 
+                
+                width: 100%;
+                margin-bottom: 20px; 
+                padding: 10px; 
+                gap: 10px; 
+                z-index: 1; /* Z-index menor para não cobrir nada */
+                background: rgba(255,255,255,0.95); 
+                backdrop-filter: blur(5px);
+                border: 1px solid #e5e7eb;
+                -webkit-overflow-scrolling: touch;
+            }
+            .sidebar::-webkit-scrollbar { display: none; }
+            
+            /* Mantém o resto igual */
+            .day-btn { 
+                flex: 0 0 auto;
+                min-width: 110px;
+                width: auto;
+                margin-bottom: 0; 
+                flex-direction: column; 
+                align-items: center; 
+                justify-content: center;
+                gap: 4px; 
+                border-left: none; 
+                border: 1px solid #e5e7eb;
+                padding: 10px; 
+                background: #fff;
+                text-align: center;
+            }
+            .day-btn.active { 
+                border: 2px solid var(--gm-blue); 
+                background: #eff6ff; 
+                color: var(--gm-blue);
+            }
+            
+            header { flex-direction: column; gap: 15px; align-items: flex-start; padding: 15px 20px; }
             .header-controls { width: 100%; justify-content: space-between; flex-wrap: wrap; }
-            .user-date-display { width: 100%; justify-content: center; order: -1; }
-            .hero-card { height: auto; min-height: 400px; }
+            .user-date-display { width: 100%; justify-content: center; order: -1; margin-bottom: 5px; }
+            .hero-card { height: auto; min-height: 300px; }
+            .hero-footer { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .menu-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -238,33 +267,33 @@
             <div class="gm-logo" style="display: inline-block; margin-bottom: 20px; font-size: 3rem;">gm</div>
             <h2 style="color: var(--gm-blue); margin-bottom: 5px;">Menu Digital</h2>
             <p style="color: #64748b; margin-bottom: 30px;">Acesso restrito a colaboradores.</p>
-            <button onclick="app.login(false)" style="width: 100%; padding: 15px; background: white; border: 2px solid #e5e7eb; border-radius: 12px; font-weight: bold; color: #4b5563; cursor: pointer; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.2s;">
-                <i class="fas fa-utensils"></i> Visualizar / Pedir
+            <button onclick="app.login(false)" style="width: 100%; padding: 15px; background: white; border: 2px solid #e5e7eb; border-radius: 12px; font-weight: bold; color: #4b5563; cursor: pointer; margin-bottom: 12px; font-size: 1rem;">
+                <i class="fas fa-utensils"></i> Sou Colaborador
             </button>
-            <button onclick="app.login(true)" style="width: 100%; padding: 15px; background: var(--gm-blue); border: none; border-radius: 12px; font-weight: bold; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.2s;">
-                <i class="fas fa-user-cog"></i> Acesso Cozinha (Admin)
+            <button onclick="app.login(true)" style="width: 100%; padding: 15px; background: var(--gm-blue); border: none; border-radius: 12px; font-weight: bold; color: white; cursor: pointer; font-size: 1rem;">
+                <i class="fas fa-lock"></i> Sou da Cozinha (Admin)
             </button>
         </div>
     </div>
 
     <div id="library-modal" class="modal-overlay">
         <div class="modal-content">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
                 <h3 style="margin:0; color: var(--gm-blue);">Adicionar Item</h3>
                 <button onclick="app.closeModal()" style="background:none; border:none; font-size: 1.5rem; cursor:pointer; color: #9ca3af;"><i class="fas fa-times"></i></button>
             </div>
-            <p style="font-size: 0.9rem; color: #6b7280; font-weight: 500;">Biblioteca Rápida:</p>
+            <p style="font-size: 0.9rem; color: #6b7280; font-weight: 500;">Itens Rápidos:</p>
             <div class="lib-grid" id="lib-content"></div>
             <hr style="border: 0; border-top: 1px solid #f3f4f6; margin: 20px 0;">
             <div style="margin-bottom:15px">
                 <input type="text" id="new-name" class="input-field" placeholder="Nome do Prato">
-                <input type="text" id="new-desc" class="input-field" placeholder="Descrição (ingredientes, detalhes)">
+                <input type="text" id="new-desc" class="input-field" placeholder="Descrição (ingredientes)">
                 <div style="display:flex; gap:15px">
                     <input type="text" id="new-price" class="input-field" placeholder="Preço Int. (0,00)" style="flex:1">
                     <input type="text" id="new-half" class="input-field" placeholder="Preço Meia (0,00)" style="flex:1">
                 </div>
             </div>
-            <button onclick="app.confirmAddItem()" style="width:100%; padding:15px; background:var(--success); color:white; border:none; border-radius:10px; font-weight:bold; cursor:pointer; font-size:1rem; box-shadow: 0 4px 10px rgba(16,185,129,0.3);">Confirmar Adição</button>
+            <button onclick="app.confirmAddItem()" style="width:100%; padding:15px; background:var(--success); color:white; border:none; border-radius:10px; font-weight:bold; cursor:pointer; font-size:1rem;">Confirmar Adição</button>
         </div>
     </div>
 
@@ -274,7 +303,7 @@
                 <div class="gm-logo">gm</div>
                 <div class="app-info">
                     <h1>Restaurante</h1>
-                    <p>Order & Pick System</p>
+                    <p>Order & Pick</p>
                 </div>
             </div>
             <div class="header-controls">
@@ -297,16 +326,15 @@
         </header>
 
         <div id="admin-bar" class="hidden">
-            <div><i class="fas fa-lock-open"></i> <strong>Modo Cozinha</strong> <span style="opacity:0.7; margin-left:10px">Edite textos, ative alérgenos e gerencie a semana.</span></div>
-            <div>
-                <button class="admin-btn btn-reset" onclick="app.resetData()">Resetar</button>
-                <button class="admin-btn btn-save" onclick="app.saveData()">Salvar Alterações</button>
+            <div><i class="fas fa-lock-open"></i> <strong>Modo Cozinha</strong></div>
+            <div class="admin-actions">
+                <button class="btn-reset" onclick="app.resetData()">Resetar</button>
+                <button class="btn-save" onclick="app.saveData()">Salvar</button>
             </div>
         </div>
 
         <div class="container">
             <nav class="sidebar">
-                <div class="sidebar-title">Menu Semanal</div>
                 <div id="days-nav"></div>
             </nav>
             <main id="content-area"></main>
@@ -320,6 +348,7 @@
     </div>
 
 <script>
+    // --- DADOS COMPLETOS ---
     const libraryItems = ["Arroz Branco", "Feijão", "Batata Frita", "Strogonoff", "Picanha", "Salmão", "Gelatina", "Coca-Cola", "Omelete", "Alface", "Tomate", "Farofa", "Pudim", "Batata Suprema", "Hot Roll", "Perfect Burger", "Alfajor"];
     
     const img = {
@@ -340,7 +369,7 @@
     const defaultData = {
         startDate: "2025-11-24",
         restaurante: [
-            { hero: { title: "Filé de Frango à Milanesa", img: img.frangoMilanesa, a: ['gluten', 'egg'] }, sections: [ { title: "Sopa", items: [{n: "Feijão Carioca e Macarrão", a: ['gluten']}] }, { title: "Cardápio do Dia", items: [{n: "Creme de Milho", a:['milk']}, {n: "Salsicha Acebolada", a: ['pork']}] }, { title: "Saladas", items: [{n: "Alface / Acelga", a: []}, {n: "Grão de bico ao vinagrete", a: []}, {n: "Beterraba Ralada", a: []}] }, { title: "Sobremesa", items: [{n: "Gelatina de Morango", a: []}, {n: "Melancia", a: []}] }, { title: "Bebidas", items: [{n: "Sucos Variados", a: []}] }, { title: "Regime", items: [{n: "Filé de Frango ao Molho Roty / Ovos / Milho", a: ['egg']}] }, { title: "Regime Sobremesa", items: [{n: "Gelatina Diet", a: []}] } ] },
+            { hero: { title: "Filé de Frango à Milanesa", img: img.frangoMilanesa, a: ['gluten', 'egg'] }, sections: [ { title: "Sopa", items: [{n: "Feijão Carioca e Macarrão", a: ['gluten']}] }, { title: "Cardápio do Dia", items: [{n: "Creme de Milho", a:['milk']}, {n: "Salsicha Acebolada", a: ['pork']}] }, { title: "Saladas", items: [{n: "Alface / Acelga", a: []}, {n: "Grão de bico ao vinagrete", a: []}, {n: "Beterraba Ralada", a: []}] }, { title: "Sobremesa", items: [{n: "Gelatina de Morango", a: []}, {n: "Melancia", a: []}] }, { title: "Bebidas", items: [{n: "Sucos Variados", a: []}] }, { title: "Regime", items: [{n: "Filé de Frango Molho Roty / Ovos / Milho", a: ['egg']}] }, { title: "Regime Sobremesa", items: [{n: "Gelatina Diet", a: []}] } ] },
             { hero: { title: "Filé de Merluza Grelhado", img: img.merluza, a: [] }, sections: [ { title: "Sopa", items: [{n: "Legumes", a: []}] }, { title: "Cardápio do Dia", items: [{n: "Cuscuz de Peixe", a: ['gluten']}, {n: "Carne Moída com Tomate", a: []}] }, { title: "Saladas", items: [{n: "Alface / Almeirão", a: []}, {n: "Batata Bolinha Temperada", a: []}, {n: "Pepino Japonês", a: []}] }, { title: "Sobremesa", items: [{n: "Pudim de Baunilha", a: ['milk']}, {n: "Melão", a: []}] }, { title: "Bebidas", items: [{n: "Sucos Variados", a: []}] }, { title: "Regime", items: [{n: "Peixe ao Forno / Batata na Salsa / Ovos", a: ['egg']}] }, { title: "Regime Sobremesa", items: [{n: "Gelatina Diet", a: []}] } ] },
             { hero: { title: "Sobrecoxa Assada", img: img.sobrecoxa, a: [] }, sections: [ { title: "Sopa", items: [{n: "Lentilha", a: []}] }, { title: "Cardápio do Dia", items: [{n: "Macarrão ao Sugo c/ Parmesão", a: ['gluten', 'milk']}, {n: "Macarrão à Matriciana", a: ['gluten', 'pork']}] }, { title: "Saladas", items: [{n: "Alface / Mista de Folhas", a: []}, {n: "Abobrinha ao Vinagrete", a: []}, {n: "Cenoura Ralada", a: []}] }, { title: "Sobremesa", items: [{n: "Gelatina Limão", a: []}, {n: "Laranja", a: []}] }, { title: "Bebidas", items: [{n: "Sucos Variados", a: []}] }, { title: "Regime", items: [{n: "Sobrecoxa Assada / Macarrão Integral / Ovos", a: ['egg', 'gluten']}] }, { title: "Regime Sobremesa", items: [{n: "Gelatina Diet", a: []}] } ] },
             { hero: { title: "Medalhão de Frango", img: img.medalhao, a: ['pork'] }, sections: [ { title: "Sopa", items: [{n: "Queijo", a: ['milk']}] }, { title: "Cardápio do Dia", items: [{n: "Batata Frita", a: []}, {n: "Bife Grelhado", a: []}] }, { title: "Saladas", items: [{n: "Alface / Escarola / Tomate", a: []}, {n: "Italiana (Maionese)", a: ['egg']}] }, { title: "Sobremesa", items: [{n: "Torta Suíça", a: ['milk', 'gluten', 'egg']}, {n: "Maçã", a: []}] }, { title: "Bebidas", items: [{n: "Sucos Variados", a: []}] }, { title: "Regime", items: [{n: "Bife de Panela / Brócolis / Ovos", a: ['egg']}] }, { title: "Regime Sobremesa", items: [{n: "Gelatina Diet", a: []}] } ] },
@@ -359,7 +388,7 @@
         data: null, mode: 'restaurante', dayIndex: 0, isAdmin: false, tempSectionIdx: 0,
         
         init: function() {
-            const stored = localStorage.getItem('gm_final_css_v4');
+            const stored = localStorage.getItem('gm_official_fix_v2');
             this.data = stored ? JSON.parse(stored) : JSON.parse(JSON.stringify(defaultData));
             this.changeDate(this.data.startDate); 
         },
@@ -367,6 +396,7 @@
         login: function(isAdmin) {
             if(isAdmin && prompt("Senha:") !== "gm2025") return alert("Senha incorreta");
             this.isAdmin = isAdmin;
+            
             document.getElementById('login-modal').style.display='none';
             document.getElementById('app-container').classList.remove('hidden');
             
@@ -374,6 +404,7 @@
                 document.body.classList.add('admin-mode');
                 document.getElementById('admin-bar').classList.remove('hidden');
                 document.getElementById('admin-date-picker').classList.remove('hidden');
+                document.getElementById('user-date-display').classList.add('hidden');
             } else {
                 document.getElementById('user-date-display').classList.remove('hidden');
             }
@@ -419,7 +450,7 @@
                 const str = cur.toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'});
                 const btn = document.createElement('button');
                 btn.className = `day-btn ${i===this.dayIndex?'active':''}`;
-                btn.innerHTML = `<div><span>${d}</span><br><small>${str}</small></div> <i class="fas fa-chevron-right" style="opacity:0.3; font-size:0.8rem"></i>`;
+                btn.innerHTML = `<span>${d}</span><small>${str}</small>`;
                 btn.onclick = () => { this.dayIndex = i; this.render(); };
                 nav.appendChild(btn);
             });
@@ -452,6 +483,7 @@
                 </div>`;
             area.innerHTML += hero;
 
+            // GRID
             const grid = document.createElement('div'); grid.className = 'menu-grid';
             dayData.sections.forEach((sec, sIdx) => {
                 const card = document.createElement('div'); card.className = 'card';
@@ -460,7 +492,9 @@
                 
                 sec.items.forEach((item, iIdx) => {
                     const algs = this.renderAllergens(item, sIdx, iIdx);
+                    // Lixeira
                     const del = this.isAdmin ? `<button class="btn-trash" onclick="app.del(${sIdx}, ${iIdx})"><i class="fas fa-trash"></i></button>` : '';
+                    
                     const price = item.p ? `<div class="price-badge" contenteditable="${this.isAdmin}" onblur="app.upP(${sIdx},${iIdx},this)">R$ ${item.p}</div>` : '';
                     const pHalf = item.pHalf ? `<div class="price-half" contenteditable="${this.isAdmin}" onblur="app.upPH(${sIdx},${iIdx},this)">Meia: R$ ${item.pHalf}</div>` : '';
                     const order = (isGourmet && !this.isAdmin) ? `<button class="btn-order" onclick="cart.add('${item.n}', '${item.p}', '${item.pHalf}')"><i class="fas fa-plus"></i></button>` : '';
@@ -495,6 +529,7 @@
             }).join('');
         },
         
+        // Actions
         openLib: function(i) { this.tempSectionIdx=i; const c=document.getElementById('lib-content'); c.innerHTML=''; libraryItems.forEach(x=>{ const d=document.createElement('div'); d.className='lib-item'; d.innerText=x; d.onclick=()=>document.getElementById('new-name').value=x; c.appendChild(d); }); document.getElementById('library-modal').style.display='flex'; },
         closeModal: function() { document.getElementById('library-modal').style.display='none'; },
         
@@ -516,6 +551,7 @@
         },
         editHeroImg: function() { const u=prompt("URL da Imagem:"); if(u) { this.data[this.mode][this.dayIndex].hero.img=u; this.render(); }},
 
+        // Updates
         upHero: function(el){ this.data[this.mode][this.dayIndex].hero.title=el.innerText; },
         upSec: function(s,el){ this.data[this.mode][this.dayIndex].sections[s].title=el.innerText; },
         upN: function(s,i,el){ this.data[this.mode][this.dayIndex].sections[s].items[i].n=el.innerText; },
@@ -523,8 +559,8 @@
         upP: function(s,i,el){ this.data[this.mode][this.dayIndex].sections[s].items[i].p=el.innerText.replace('R$ ',''); },
         upPH: function(s,i,el){ this.data[this.mode][this.dayIndex].sections[s].items[i].pHalf=el.innerText.replace('Meia: R$ ',''); },
         
-        saveData: function(){ localStorage.setItem('gm_final_css_v4', JSON.stringify(this.data)); alert('Dados salvos com sucesso!'); },
-        resetData: function(){ if(confirm('Restaurar dados padrão?')) { localStorage.removeItem('gm_final_css_v4'); location.reload(); } }
+        saveData: function(){ localStorage.setItem('gm_official_fix_v2', JSON.stringify(this.data)); alert('Dados salvos com sucesso!'); },
+        resetData: function(){ if(confirm('Restaurar dados padrão?')) { localStorage.removeItem('gm_official_fix_v2'); location.reload(); } }
     };
 
     const cart = {
